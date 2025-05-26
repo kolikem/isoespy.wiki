@@ -1,9 +1,15 @@
 # Installation
 
 ### Requirements
-- Python >= 3.9
-- CPAT, TransDecoder, edgeR (via R)
-- Other dependencies (listed in requirements.txt)
+- Python >= 3.8
+- CPAT
+- TransDecoder
+- edgeR (R library)
+- pysam (python library)
+- pandas (python library)
+- numpy (python library)
+- matplotlib (python library)
+- seaborn (python library)
 
 ### Install from PyPI
 ```bash
