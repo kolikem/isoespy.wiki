@@ -1,4 +1,4 @@
-## _isoespy_ wiki
+# About _isoespy_ wiki
 
 **_isoespy_** is a Python toolkit for isoform-level transcriptomic analysis and visualization based on long-read RNA-seq/cDNA-seq data.
 
@@ -7,7 +7,7 @@ It enables:
 - Differential expression analysis and its visualization
 - Visualization of functional annotations (e.g., protein domains, signal peptides, subcellular localization)
 
-## Contents
+# Contents of wiki
 1. Home
 2. Installation
 3. Quick start
