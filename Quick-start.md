@@ -1,6 +1,4 @@
----
 
-# Quick Start
 
 ### 1. `isoespy-orfpred`
 📄 ORF Prediction with `isoespy_orfpred`
