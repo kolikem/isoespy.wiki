@@ -126,3 +126,37 @@ isoespy-makegtf --gtfprep_file <input TSV> --gtf_file <original GTF> --meta_file
 isoespy_makegtf.py --gtfprep_file <input TSV> --gtf_file <original GTF> --meta_file <metadata> \
                 --output <output GTF> --frame_file <frame info file from makefa>
 ```
+
+### 5. `isoespy-de`
+📄 Isoform-level DE visualization with `isoespy_de`
+
+`isoespy_de` generates illustrations of isoform-level expression patterns and statistical significance between two groups (e.g., tumor vs. normal), based on differential expression (DE) analysis results and transcript annotations.
+
+Input Files
+* GTF file: Must contain exon annotations for the gene to be visualized.
+* Metadata file: Defines sample groupings or experimental design.
+* Expression matrix: A table with isoform-level expression values (e.g., CPM, TPM).
+* DE results file (.csv format):
+> Column 1: Transcript name
+> Column 2: Fold change
+> Column 3: FDR (false discovery rate)
+
+Function
+* Using these inputs, isoespy_de overlays:
+> Isoform structure (from the GTF)
+> Expression levels per group
+> DE significance (e.g., color coding by FDR or fold change)
+
+This helps users visually interpret how alternative isoforms behave across conditions.
+
+```bash
+# CLI version
+isoespy-de --gene_name <gene> --gtf_data <GTF> --expression_data <expression> \
+           --det_data <DE result> --meta_data <metadata> --compress_introns <int size> \
+           --show_outliers <True/False>
+
+# python script version
+isoespy_de.py --gene_name <gene> --gtf_data <GTF> --expression_data <expression> \
+           --det_data <DE result> --meta_data <metadata> --compress_introns <int size> \
+           --show_outliers <True/False>
+```
