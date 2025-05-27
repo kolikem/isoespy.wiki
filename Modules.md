@@ -138,13 +138,17 @@ Input Files
 * Expression matrix: A table with isoform-level expression values (e.g., CPM, TPM).
 * DE results file (.csv format):
 > Column 1: Transcript name
+
 > Column 2: Fold change
+
 > Column 3: FDR (false discovery rate)
 
 Function
 * Using these inputs, isoespy_de overlays:
 > Isoform structure (from the GTF)
+
 > Expression levels per group
+
 > DE significance (e.g., color coding by FDR or fold change)
 
 This helps users visually interpret how alternative isoforms behave across conditions.
