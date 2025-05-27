@@ -7,14 +7,15 @@
 
 `isoespy_orfpred` is a command for predicting ORFs (Open Reading Frames) of unannotated transcripts (i.e., transcripts without CDS annotations in the GTF file).
 It uses both CPAT and TransDecoder to perform a two-step prediction process:
-> 1. CPAT is first used to evaluate the coding potential of unannotated transcripts.
-> 2. TransDecoder is then applied to those transcripts predicted to have coding potential, in order to identify the most likely ORFs.
+1. CPAT is first used to evaluate the coding potential of unannotated transcripts.
+2. TransDecoder is then applied to those transcripts predicted to have coding potential, in order to identify the most likely ORFs.
 
 ```bash
 # CLI version
 isoespy-orfpred --workdir <dir> --hexamer <Path to hexamer table> --model <Path to model> \
                 --fasta <nt fasta> --cpatoutprefix <prefix> --transdecoder_path <Path to TransDecoder> \
                 --gtf <GTF file> --meta <metadata>
+
 # python script version
 isoespy_orfpred.py --workdir <dir> --hexamer <Path to hexamer table> --model <Path to model> \
                 --fasta <nt fasta> --cpatoutprefix <prefix> --transdecoder_path <Path to TransDecoder> \
@@ -36,8 +37,8 @@ Features and Usage
 The user can specify whether to extract exon or CDS features from the GTF. Based on this selection and the output type (nucleotide or amino_acid), isoespy_makefa will extract and convert the corresponding sequences for each transcript.
 
 Examples:
-* If --feature exon and --type nucleotide are specified, the full-length nucleotide sequences of transcripts will be generated.
-* If --feature CDS and --type amino_acid are specified, the translated protein sequences will be generated.
+* If `--feature exon` and `--type nucleotide` are specified, the full-length nucleotide sequences of transcripts will be generated.
+* If `--feature CDS` and `--type amino_acid` are specified, the translated protein sequences will be generated.
 
 Amino Acid Sequence Generation (CDS Mode)
 When generating amino acid sequences from CDS features, the script performs the following steps:
@@ -48,7 +49,7 @@ When generating amino acid sequences from CDS features, the script performs the 
 
 In this mode, the output includes:
 * A FASTA file with translated amino acid sequences
-* A separate text file (.frame) specifying the chosen reading frame for each transcript
+* A separate text file (`.frame`) specifying the chosen reading frame for each transcript
 
 ```bash
 # CLI version
@@ -61,3 +62,69 @@ isoespy_makefa.py --gtf <GTF file> --genome <genome reference> --meta <metadata>
 
 ```
 
+### 3. `isoespy-edger`
+📄 Differential Expression (DE) with `isoespy_edger`
+
+`isoespy_edger` performs two-group DE analysis using the R package edgeR, and saves the resulting statistics and normalized expression values.
+
+Inputs
+* An R script (`--r_script`)
+* By default, edgeR_script.R included in isoespy will be used.
+* A metadata file
+* Specifies the sample groups (e.g., tumor vs. normal) and the FDR threshold.
+* A count matrix (TSV format)
+
+Internal Workflow (Default Script)
+* The default `edgeR_script.R` performs the following steps:
+1. Create a DGEList object from the count data.
+2. Apply TMM normalization using the calcNormFactors() function.
+3. Construct a design matrix labeling the two groups using model.matrix().
+4. Estimate gene-wise dispersion.
+5. Perform statistical testing using glmQLF() (quasi-likelihood F-test).
+
+Customization
+
+Users who wish to:
+* Use more complex designs (e.g., multi-group, covariate-adjusted)
+* Apply alternative statistical tests such as exactTest() or glmLRT()
+
+can provide a custom R script using the `--r_script` argument.
+
+Outputs
+* A differential expression result file (including logFC, p-value, FDR, etc.)
+* A CPM-normalized expression matrix for downstream use
+
+```bash
+# CLI version
+isoespy-edger --r_script <R script> --meta_data <metadata> --count_data <expression count> \
+              --output_de <DE output> --output_cpm <CPM output>
+
+# python script version
+isoespy_edger.py --r_script <R script> --meta_data <metadata> --count_data <expression count> \
+              --output_de <DE output> --output_cpm <CPM output>
+```
+
+
+### 4. `isoespy-makegtf`
+📄 GTF Annotation Integration with `isoespy_makegtf`
+
+`isoespy_makegtf` merges external annotation TSV into a GTF file for visualization. It is a command for adding annotations to specific transcripts in an existing GTF file. This is done using a supplementary file (_.gtfprep_), which defines transcript-level features to be integrated.
+
+Inputs
+* Original GTF file: The base annotation file.
+* gtfprep file: A structured file containing additional annotations to be added. (Format described elsewhere in the documentation.)
+* Metadata file: Sample or transcript-level information.
+* Frame file: Frame information for translated sequences (optional; used when amino acid sequences were generated).
+
+Output
+* A new GTF file with the additional annotations integrated into the corresponding transcripts.
+
+```bash
+# CLI version
+isoespy-makegtf --gtfprep_file <input TSV> --gtf_file <original GTF> --meta_file <metadata> \
+                --output <output GTF> --frame_file <frame info file from makefa>
+
+# python script version
+isoespy_makegtf.py --gtfprep_file <input TSV> --gtf_file <original GTF> --meta_file <metadata> \
+                --output <output GTF> --frame_file <frame info file from makefa>
+```
