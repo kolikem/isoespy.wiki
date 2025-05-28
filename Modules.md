@@ -164,3 +164,30 @@ isoespy_de.py --gene_name <gene> --gtf_data <GTF> --expression_data <expression>
            --det_data <DE result> --meta_data <metadata> --compress_introns <int size> \
            --show_outliers <True/False>
 ```
+
+### 6. `isoespy-ff`
+📄 Functional Feature Visualization with `isoespy_ff`
+
+`isoespy_ff` enables intuitive interpretation of how isoform structures relate to their functional roles.
+
+This is a visualization command that displays functional annotations of transcript isoforms based on a GTF file. It supports both:
+* Positional features:
+> Including protein domains, intrinsically disordered regions (IDRs), uORFs, nuclear export signals (NES), and nuclear localization signals (NLS)
+> all mapped to genomic coordinates.
+* Non-positional qualitative annotations:
+> Including expression levels (continuous annotation), subcellular localization (categorical annotation), and NMD status (binary annotation)
+> associated with each isoform but not tied to a specific position.
+
+Input Files
+* GTF file: Must include annotations for the gene(s) of interest and the relevant features to be visualized.
+* Metadata file: Contains groupings, expression values, or qualitative attributes (e.g., localization class, NMD flag) for each transcript.
+
+```bash
+# CLI version
+isoespy-ff --gene_name <gene> --gtf_data <GTF> --meta_data <metadata> \
+           --compress_introns <int size> --annotation <annotation TSV>
+
+# python script version
+isoespy_ff.py --gene_name <gene> --gtf_data <GTF> --meta_data <metadata> \
+           --compress_introns <int size> --annotation <annotation TSV>
+```
